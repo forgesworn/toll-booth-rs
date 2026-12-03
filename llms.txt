@@ -2,6 +2,8 @@
 
 > L402 payment middleware for Rust. Gates any HTTP API behind Lightning payments.
 
+Needs: Rust 1.75+ and an axum or Tower service you run. Internet access to a Lightning backend you supply. No accounts for clients.
+
 toll-booth is a Rust crate that adds HTTP 402 payment gating to any API. It uses the L402 protocol (macaroons + Lightning invoices) to challenge unauthenticated requests, verify payments via preimage, and manage credit balances. Designed as a Tower Layer, it drops straight into axum.
 
 ## ForgeSworn ecosystem

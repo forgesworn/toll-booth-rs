@@ -52,7 +52,7 @@ zeroize = "1"
 rusqlite = { version = "0.34", features = ["bundled"], optional = true }
 
 # Optional: Phoenixd backend
-reqwest = { version = "0.12", features = ["json"], optional = true }
+reqwest = { version = "0.13", features = ["json"], optional = true }
 
 # Optional: Axum middleware
 axum = { version = "0.8", optional = true }

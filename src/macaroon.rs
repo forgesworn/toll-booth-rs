@@ -2,8 +2,7 @@ use std::collections::{HashMap, HashSet};
 
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine;
-use hmac::{Hmac, Mac};
-use rand::RngCore;
+use hmac::{Hmac, KeyInit, Mac};
 use sha2::Sha256;
 use subtle::ConstantTimeEq;
 use zeroize::Zeroizing;
@@ -183,7 +182,7 @@ pub fn encode_l402_identifier(payment_hash: &str) -> Result<Vec<u8>, MacaroonErr
     id.extend_from_slice(&L402_VERSION.to_be_bytes()); // 2 bytes
     id.extend_from_slice(&hash_bytes); // 32 bytes
     let mut token_id = [0u8; 32];
-    rand::thread_rng().fill_bytes(&mut token_id);
+    rand::fill(&mut token_id);
     id.extend_from_slice(&token_id); // 32 bytes
     debug_assert_eq!(id.len(), L402_ID_LEN);
     Ok(id)

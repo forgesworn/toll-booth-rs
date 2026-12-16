@@ -2,8 +2,6 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use rand::RngCore;
-
 use crate::free_tier::{CreditFreeTier, FreeTier, IFreeTier};
 use crate::macaroon::RootKey;
 use crate::rails::{PaymentMode, PaymentRail};
@@ -511,7 +509,7 @@ impl TollBoothEngine {
 
                 if under_cap {
                     let mut status_token_bytes = [0u8; 16];
-                    rand::thread_rng().fill_bytes(&mut status_token_bytes);
+                    rand::fill(&mut status_token_bytes);
                     let status_token = hex::encode(status_token_bytes);
 
                     let invoice = StoredInvoice {
@@ -556,7 +554,7 @@ fn infrastructure_error() -> TollBoothResult {
 /// Generate a unique per-request identifier for cost-reconciliation tracking.
 fn generate_request_id() -> String {
     let mut bytes = [0u8; 16];
-    rand::thread_rng().fill_bytes(&mut bytes);
+    rand::fill(&mut bytes);
     hex::encode(bytes)
 }
 

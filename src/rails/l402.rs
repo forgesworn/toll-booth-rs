@@ -2,7 +2,6 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use async_trait::async_trait;
-use rand::RngCore;
 use sha2::{Digest, Sha256};
 use subtle::ConstantTimeEq;
 
@@ -87,7 +86,7 @@ impl PaymentRail for L402Rail {
             (invoice.bolt11, invoice.payment_hash)
         } else {
             let mut hash_bytes = [0u8; 32];
-            rand::thread_rng().fill_bytes(&mut hash_bytes);
+            rand::fill(&mut hash_bytes);
             let payment_hash = hex::encode(hash_bytes);
             ("".to_string(), payment_hash)
         };
@@ -235,7 +234,7 @@ impl PaymentRail for L402Rail {
 
         if !is_settled {
             let mut secret_bytes = [0u8; 32];
-            rand::thread_rng().fill_bytes(&mut secret_bytes);
+            rand::fill(&mut secret_bytes);
             let settlement_secret = hex::encode(secret_bytes);
 
             let credit_amount = verify_result.credit_balance.unwrap_or(0);
@@ -380,7 +379,7 @@ mod tests {
     fn make_valid_credentials(credit_balance: i64) -> (String, String, String) {
         // Known preimage
         let mut preimage_bytes = [0u8; 32];
-        rand::thread_rng().fill_bytes(&mut preimage_bytes);
+        rand::fill(&mut preimage_bytes);
         let preimage_hex = hex::encode(preimage_bytes);
 
         // Compute SHA256 hash

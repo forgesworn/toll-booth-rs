@@ -21,10 +21,10 @@ phoenixd = ["dep:reqwest"]
 
 [dependencies]
 # Core crypto
-hmac = "0.12"
-sha2 = "0.10"
+hmac = "0.13"
+sha2 = "0.11"
 subtle = "2.6"
-rand = "0.8"
+rand = "0.10"
 hex = "0.4"
 base64 = "0.23"
 
